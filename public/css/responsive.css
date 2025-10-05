@@ -1,0 +1,487 @@
+/* 响应式设计 */
+
+/* 平板设备 (768px - 1024px) */
+@media (max-width: 1024px) {
+    .nav-container {
+        padding: 0 15px;
+    }
+    
+    .nav-menu {
+        gap: 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 40px;
+    }
+    
+    .hero-subtitle {
+        font-size: 18px;
+    }
+    
+    .hero-features {
+        gap: 30px;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+    }
+    
+    .membership-plans {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+/* 手机设备 (最大768px) */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 10px;
+    }
+    
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        gap: 10px;
+    }
+    
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .nav-toggle {
+        display: flex;
+    }
+    
+    .nav-auth {
+        gap: 10px;
+    }
+    
+    .nav-auth .btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .user-info span {
+        font-size: 12px;
+    }
+    
+    .section {
+        padding: 20px 10px;
+    }
+    
+    .hero-section {
+        padding: 40px 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .hero-features {
+        gap: 20px;
+    }
+    
+    .feature-item {
+        font-size: 14px;
+    }
+    
+    .feature-icon {
+        font-size: 24px;
+    }
+    
+    .search-section {
+        padding: 20px;
+    }
+    
+    .search-container h2 {
+        font-size: 24px;
+    }
+    
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .search-box input {
+        font-size: 16px; /* 防止iOS缩放 */
+    }
+    
+    .search-suggestions {
+        gap: 8px;
+    }
+    
+    .suggestion-tag {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+    }
+    
+    .product-card {
+        border-radius: 8px;
+    }
+    
+    .product-info {
+        padding: 15px;
+    }
+    
+    .product-name {
+        font-size: 14px;
+    }
+    
+    .current-price {
+        font-size: 18px;
+    }
+    
+    .modal-content {
+        margin: 10% auto;
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .stat-item {
+        padding: 15px;
+    }
+    
+    .stat-number {
+        font-size: 24px;
+    }
+    
+    .membership-plans {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .plan-card {
+        padding: 20px 15px;
+    }
+    
+    .plan-price {
+        font-size: 28px;
+    }
+    
+    .search-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .search-filters {
+        justify-content: center;
+    }
+    
+    .search-filters select {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* 小屏手机 (最大480px) */
+@media (max-width: 480px) {
+    .nav-container {
+        height: 50px;
+    }
+    
+    .nav-logo h2 {
+        font-size: 20px;
+    }
+    
+    .main-content {
+        margin-top: 50px;
+    }
+    
+    .hero-content h1 {
+        font-size: 28px;
+    }
+    
+    .hero-subtitle {
+        font-size: 14px;
+    }
+    
+    .hero-features {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .search-container h2 {
+        font-size: 20px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-number {
+        font-size: 20px;
+    }
+    
+    .modal-content {
+        margin: 5% auto;
+        padding: 15px;
+    }
+    
+    .close {
+        right: 15px;
+        top: 15px;
+        font-size: 24px;
+    }
+    
+    .tab-btn {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 10px 12px;
+        font-size: 16px; /* 防止iOS缩放 */
+    }
+    
+    .btn {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .invite-section,
+    .membership-section {
+        padding: 20px;
+    }
+    
+    .invite-box {
+        padding: 15px;
+    }
+    
+    .invite-code {
+        font-size: 16px;
+    }
+    
+    .qr-code img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .demo-cards {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+/* 横屏手机 */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero-section {
+        padding: 30px 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 28px;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .hero-features {
+        flex-direction: row;
+        gap: 20px;
+    }
+    
+    .modal-content {
+        margin: 5% auto;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* 高分辨率屏幕 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .product-image,
+    .user-avatar,
+    .profile-avatar img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+    }
+    
+    .navbar {
+        background: #2a2a2a;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .nav-link {
+        color: #b0b0b0;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        color: #1890ff;
+        background-color: #1a2332;
+    }
+    
+    .section {
+        background: transparent;
+    }
+    
+    .search-section,
+    .profile-header,
+    .invite-section,
+    .membership-section,
+    .stat-item,
+    .product-card,
+    .search-header,
+    .compare-results {
+        background: #2a2a2a;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .modal-content {
+        background: #2a2a2a;
+        color: #e0e0e0;
+    }
+    
+    .form-group input,
+    .form-group select {
+        background: #3a3a3a;
+        border-color: #4a4a4a;
+        color: #e0e0e0;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: #1890ff;
+    }
+    
+    .plan-card {
+        background: #3a3a3a;
+    }
+    
+    .plan-card.featured {
+        background: #1a2332;
+    }
+    
+    .invite-box {
+        background: #1a2332;
+    }
+    
+    .demo-cards {
+        background: #1a2332;
+    }
+    
+    .close {
+        color: #b0b0b0;
+    }
+    
+    .close:hover {
+        color: #e0e0e0;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .navbar,
+    .nav-toggle,
+    .btn,
+    .modal,
+    .loading,
+    .toast {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-top: 0;
+    }
+    
+    .section {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+    
+    .product-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .hero-section {
+        background: none !important;
+        color: #000 !important;
+    }
+}
+
+/* 可访问性增强 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    .btn-primary {
+        background: #000;
+        color: #fff;
+        border: 2px solid #000;
+    }
+    
+    .btn-secondary {
+        background: #fff;
+        color: #000;
+        border: 2px solid #000;
+    }
+    
+    .product-card {
+        border: 2px solid #000;
+    }
+    
+    .nav-link {
+        border: 1px solid transparent;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        border-color: #000;
+    }
+}

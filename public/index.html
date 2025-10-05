@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能购物助手</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🛒 AI购物助手</h2>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#search" class="nav-link">商品搜索</a>
+                <a href="#compare" class="nav-link">比价</a>
+                <a href="#profile" class="nav-link">个人中心</a>
+            </div>
+            <div class="nav-auth" id="navAuth">
+                <button id="loginBtn" class="btn btn-primary">登录</button>
+                <button id="registerBtn" class="btn btn-secondary">注册</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display: none;">
+                <div class="user-info">
+                    <img id="userAvatar" src="images/default-avatar.png" alt="头像" class="user-avatar">
+                    <span id="userNickname">用户</span>
+                    <span id="userMemberType" class="member-badge">免费版</span>
+                </div>
+                <button id="logoutBtn" class="btn btn-outline">退出</button>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 首页区域 -->
+        <section id="home" class="section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>AI智能购物助手</h1>
+                    <p class="hero-subtitle">让AI帮你做出更明智的购物决策</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🔍</span>
+                            <span>智能搜索</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💰</span>
+                            <span>实时比价</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🤖</span>
+                            <span>AI推荐</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">👥</span>
+                            <span>邀请好友</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索区域 -->
+            <div class="search-section">
+                <div class="search-container">
+                    <h2>开始你的智能购物之旅</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="输入商品名称或链接...">
+                        <button id="searchBtn" class="btn btn-primary">搜索</button>
+                    </div>
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <span class="suggestion-tag">iPhone 15</span>
+                        <span class="suggestion-tag">MacBook Pro</span>
+                        <span class="suggestion-tag">AirPods</span>
+                        <span class="suggestion-tag">小米13</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 热门商品 -->
+            <div class="popular-products">
+                <h2>热门商品</h2>
+                <div id="popularProductsList" class="products-grid">
+                    <!-- 商品卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品搜索区域 -->
+        <section id="search" class="section">
+            <div class="search-page">
+                <div class="search-header">
+                    <h2>商品搜索</h2>
+                    <div class="search-filters">
+                        <select id="platformFilter">
+                            <option value="">所有平台</option>
+                            <option value="Apple官网">Apple官网</option>
+                            <option value="小米官网">小米官网</option>
+                            <option value="华为官网">华为官网</option>
+                        </select>
+                        <select id="sortFilter">
+                            <option value="newest">最新</option>
+                            <option value="price_asc">价格从低到高</option>
+                            <option value="price_desc">价格从高到低</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="searchResults" class="search-results">
+                    <!-- 搜索结果将在这里显示 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 比价区域 -->
+        <section id="compare" class="section">
+            <div class="compare-page">
+                <h2>商品比价</h2>
+                <div id="compareResults" class="compare-results">
+                    <div class="empty-state">
+                        <p>请先搜索商品进行比价</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人中心区域 -->
+        <section id="profile" class="section">
+            <div class="profile-page">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="profileAvatar" src="images/default-avatar.png" alt="头像">
+                        <button id="changeAvatarBtn" class="btn btn-small">更换头像</button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileNickname">用户昵称</h2>
+                        <p id="profileMemberType" class="member-info">免费版用户</p>
+                        <p id="profileMemberExpire" class="member-expire">会员到期时间</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="searchCount">0</span>
+                        <span class="stat-label">搜索次数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="favoriteCount">0</span>
+                        <span class="stat-label">收藏商品</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="inviteCount">0</span>
+                        <span class="stat-label">邀请好友</span>
+                    </div>
+                </div>
+
+                <!-- 邀请好友区域 -->
+                <div class="invite-section">
+                    <h3>邀请好友，获得会员</h3>
+                    <div class="invite-box">
+                        <p>您的邀请码：<span id="inviteCode" class="invite-code">------</span></p>
+                        <button id="copyInviteBtn" class="btn btn-primary">复制邀请链接</button>
+                    </div>
+                    <div class="invite-rewards">
+                        <h4>邀请奖励</h4>
+                        <ul>
+                            <li>邀请1人：获得7天会员</li>
+                            <li>邀请5人：额外获得15天会员</li>
+                            <li>邀请10人：额外获得30天会员</li>
+                            <li>邀请20人：额外获得60天会员</li>
+                            <li>邀请50人：获得终身会员</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 会员升级区域 -->
+                <div class="membership-section">
+                    <h3>会员升级</h3>
+                    <div class="membership-plans">
+                        <div class="plan-card">
+                            <h4>专业版月卡</h4>
+                            <div class="plan-price">¥29<span>/月</span></div>
+                            <ul class="plan-features">
+                                <li>无限次商品分析</li>
+                                <li>高级数据洞察</li>
+                                <li>价格监控提醒</li>
+                                <li>无广告体验</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="showPaymentModal('month')">立即购买</button>
+                        </div>
+                        <div class="plan-card featured">
+                            <h4>专业版年卡</h4>
+                            <div class="plan-price">¥199<span>/年</span></div>
+                            <div class="plan-discount">买11送1</div>
+                            <ul class="plan-features">
+                                <li>所有专业版功能</li>
+                                <li>买11个月送1个月</li>
+                                <li>优先新功能体验</li>
+                                <li>专属客服支持</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="showPaymentModal('year')">立即购买</button>
+                        </div>
+                        <div class="plan-card">
+                            <h4>终身版</h4>
+                            <div class="plan-price">¥499<span>/永久</span></div>
+                            <ul class="plan-features">
+                                <li>永久会员资格</li>
+                                <li>所有现有和未来功能</li>
+                                <li>专属标识和特权</li>
+                                <li>功能建议优先权</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="showPaymentModal('lifetime')">立即购买</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 登录/注册模态框 -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeAuthModal">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">登录</button>
+                <button class="tab-btn" data-tab="register">注册</button>
+            </div>
+            <div id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>OpenID（演示用）</label>
+                    <input type="text" id="loginOpenId" placeholder="输入OpenID或留空自动生成">
+                </div>
+                <button id="wechatLogin" class="btn btn-wechat">微信一键登录</button>
+            </div>
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" id="registerNickname" placeholder="请输入昵称" required>
+                </div>
+                <div class="form-group">
+                    <label>邀请码（可选）</label>
+                    <input type="text" id="registerInviteCode" placeholder="输入邀请码获得奖励">
+                </div>
+                <button id="wechatRegister" class="btn btn-wechat">微信注册</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 支付模态框 -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closePaymentModal">&times;</span>
+            <h3>会员升级</h3>
+            <div class="payment-tabs">
+                <button class="tab-btn active" data-tab="card">卡密支付</button>
+                <button class="tab-btn" data-tab="wechat">微信支付</button>
+            </div>
+            <div id="cardPayment" class="payment-form">
+                <div class="form-group">
+                    <label>卡密</label>
+                    <input type="text" id="cardCode" placeholder="请输入卡密">
+                </div>
+                <button id="cardPayBtn" class="btn btn-primary">立即兑换</button>
+                <div class="demo-cards">
+                    <p>演示卡密：</p>
+                    <p>DEMO001 - 月卡 - ¥29</p>
+                    <p>DEMO003 - 年卡 - ¥199</p>
+                    <p>DEMO004 - 终身卡 - ¥499</p>
+                </div>
+            </div>
+            <div id="wechatPayment" class="payment-form" style="display: none;">
+                <div class="qr-code">
+                    <img src="images/wechat-qr.jpg" alt="微信收款码">
+                    <p>请扫码支付并上传截图</p>
+                </div>
+                <div class="form-group">
+                    <label>支付截图</label>
+                    <input type="file" id="paymentScreenshot" accept="image/*">
+                </div>
+                <button id="wechatPayBtn" class="btn btn-primary">提交支付</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/invite.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
